@@ -48,7 +48,7 @@ Bản quản trị dùng **GitHub App user authorization** qua Cloudflare Worker
    - GitHub App name: `247 App Store Manager`
    - Homepage URL: `https://vodanhhp.github.io/247-App-Store/`
    - Callback URL: `https://<worker-name>.<account>.workers.dev/auth/callback`
-   - Enable **Request user authorization (OAuth) during installation**.
+   - Enable **Request user authorization (OAuth) during installation**.\n   - Keep expiring user authorization tokens enabled so the Worker can refresh the session automatically.
    - Webhook: không bật nếu không dùng.
 3. Repository permissions:
    - **Contents: Read and write**
