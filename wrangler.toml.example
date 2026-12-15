@@ -1,0 +1,11 @@
+name = "247-app-store-api"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+
+[vars]
+GITHUB_CLIENT_ID = "SET_GITHUB_OAUTH_CLIENT_ID"
+SITE_ORIGIN = "https://vodanhhp.github.io"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "SET_CLOUDFLARE_KV_NAMESPACE_ID"
