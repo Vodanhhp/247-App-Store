@@ -3,7 +3,7 @@
 <body>
 <header class="topbar"><a class="brand" href="./"><span class="brand-mark">247</span><span>App Store</span></a><span class="top-note" id="top-note">KHU VỰC QUẢN TRỊ</span><button id="logout" class="text-button" hidden>Đăng xuất</button></header>
 <main class="container" id="admin-view">
-<section id="login-view" class="login-card"><div class="eyebrow">CHỦ SỞ HỮU</div><h1>Quản trị ứng dụng</h1><p>Đăng nhập bằng GitHub token để quản lý tệp và liên kết chia sẻ.</p><label for="gh-token">GitHub Personal Access Token</label><input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_…"><small>Token chỉ được giữ trong bộ nhớ khi trang đang mở.</small><button id="connect-github" class="primary">Đăng nhập quản trị</button><div id="login-status" class="status"></div></section>
+<section id="login-view" class="login-card"><div class="eyebrow">CHỦ SỞ HỮU</div><h1>Quản trị ứng dụng</h1><p>Đăng nhập bằng tài khoản GitHub chủ sở hữu để quản lý tệp và liên kết chia sẻ.</p><small class="login-help">Bạn sẽ được chuyển sang GitHub để xác nhận đăng nhập. Chỉ tài khoản <strong>Vodanhhp</strong> được phép quản trị.</small><button id="connect-github" class="primary">Đăng nhập bằng GitHub</button><div id="login-status" class="status"></div></section>
 <section id="dashboard" hidden>
 <div class="page-heading"><div><div class="eyebrow">TỔNG QUAN</div><h1>Quản lý tệp & ứng dụng</h1><p>Thêm một lần, chia sẻ link riêng cho từng mục.</p></div><button id="add-new" class="primary">＋ Thêm mới</button></div>
 <div class="stats"><article><span>Tổng mục</span><strong id="stat-apps">0</strong></article><article><span>Tổng lượt tải tệp</span><strong id="stat-downloads">0</strong></article><article><span>Đang phát hành</span><strong id="stat-published">0</strong></article></div>
@@ -24,4 +24,4 @@
 </main>
 <main class="share-container" id="share-view" hidden><section class="share-card"><div class="brand-mark">247</div><div class="eyebrow">LIÊN KẾT CHIA SẺ</div><h1 id="share-name">Đang tải…</h1><p id="share-description"></p><div class="share-meta" id="share-meta"></div><a id="share-action" class="primary share-action" href="#" rel="noopener">Tải xuống</a><p id="share-note" class="share-note"></p></section></main>
 <footer>247 App Store <span>· Công cụ quản lý và chia sẻ riêng</span></footer>
-<script src="assets/app.js"></script><script src="assets/admin.js"></script></body></html>
+<script src="assets/app.js"></script><script src="assets/config.js"></script><script src="assets/admin.js"></script></body></html>
