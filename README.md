@@ -63,7 +63,7 @@ Bản quản trị dùng **GitHub App user authorization** qua Cloudflare Worker
    npx wrangler secret put GITHUB_CLIENT_SECRET
    npx wrangler deploy
    ```
-9. Sau khi Worker được triển khai, sửa `assets/config.js`: thay URL mẫu bằng URL Worker thực tế rồi commit.
+9. Sau khi Worker được triển khai, sửa `assets/config.js`: thay URL mẫu bằng URL Worker thực tế rồi commit và đẩy lên GitHub.
 10. Mở GitHub Pages → bấm **Đăng nhập bằng GitHub**. Chỉ tài khoản `Vodanhhp` được vào quản trị.
 
 GitHub App user token có thời hạn; Worker tự làm mới bằng refresh token ở phía máy chủ. Bạn không cần sao chép hoặc nhập token. Phiên quản trị tự hết hạn và có thể đăng xuất bất cứ lúc nào.
