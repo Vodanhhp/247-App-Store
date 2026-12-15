@@ -16,21 +16,10 @@ Bản quản trị dùng GitHub App user authorization qua Cloudflare Worker. Gi
 
 ### Cấu hình một lần
 
-1. Mở GitHub → Settings → Developer settings → **GitHub Apps** → New GitHub App.
-2. Điền:
-   - GitHub App name: `247 App Store Manager`
-   - Homepage URL: `https://vodanhhp.github.io/247-App-Store/`
-   - Callback URL: `https://<worker-name>.<account>.workers.dev/auth/callback`
-   - Bật **Request user authorization (OAuth) during installation**.
-   - Giữ bật thời hạn hết hạn của user authorization token để Worker tự làm mới phiên.
-   - Webhook: không bật nếu không dùng.
-3. Repository permissions:
-   - **Contents: Read and write**
-   - **Metadata: Read-only**
-   - Không cấp quyền khác.
-4. Tạo App, ghi lại **Client ID** và tạo **Client secret**.
-5. Trong mục Install App, cài App **chỉ cho repository `247-App-Store`**.
-6. Trên máy tính cài Git và Node.js; mở PowerShell rồi chạy:
+**A. Tạo Cloudflare Worker trước để lấy địa chỉ callback**
+
+1. Tạo/đăng nhập tài khoản tại <https://dash.cloudflare.com/>.
+2. Trên máy tính cài Git và Node.js; mở PowerShell rồi chạy:
    ```powershell
    git clone https://github.com/Vodanhhp/247-App-Store.git
    cd 247-App-Store
@@ -38,15 +27,35 @@ Bản quản trị dùng GitHub App user authorization qua Cloudflare Worker. Gi
    npx wrangler login
    npx wrangler kv namespace create 247-APP-STORE-SESSIONS
    ```
-7. Lệnh tạo KV trả về một `id`; mở `wrangler.toml`, thay `SET_CLOUDFLARE_KV_NAMESPACE_ID` bằng ID đó và thay `SET_GITHUB_OAUTH_CLIENT_ID` bằng Client ID.
-8. Đặt Client secret và triển khai Worker:
+3. Lệnh tạo KV trả về một `id`; mở `wrangler.toml`, thay `SET_CLOUDFLARE_KV_NAMESPACE_ID` bằng ID đó.
+4. Triển khai Worker lần đầu để Cloudflare cấp URL:
+   ```powershell
+   npx wrangler deploy
+   ```
+   URL có dạng `https://247-app-store-api.<account>.workers.dev`.
+
+**B. Tạo GitHub App và nối với Worker**
+
+5. Mở GitHub → Settings → Developer settings → **GitHub Apps** → New GitHub App.
+6. Điền:
+   - GitHub App name: `247 App Store Manager`
+   - Homepage URL: `https://vodanhhp.github.io/247-App-Store/`
+   - Callback URL: URL Worker ở bước 4, thêm `/auth/callback`.
+   - Bật **Request user authorization (OAuth) during installation**.
+   - Giữ bật thời hạn hết hạn của user authorization token để Worker tự làm mới phiên.
+   - Webhook: không bật nếu không dùng.
+7. Repository permissions:
+   - **Contents: Read and write**
+   - **Metadata: Read-only**
+   - Không cấp quyền khác.
+8. Tạo App, ghi lại **Client ID** và tạo **Client secret**. Trong mục Install App, cài App **chỉ cho repository `247-App-Store`**.
+9. Mở `wrangler.toml`, thay `SET_GITHUB_OAUTH_CLIENT_ID` bằng Client ID. Đặt Client secret và triển khai lại:
    ```powershell
    npx wrangler secret put GITHUB_CLIENT_SECRET
    npx wrangler deploy
    ```
-9. Sau khi Worker được triển khai, lấy URL Worker (dạng `https://247-app-store-api.<account>.workers.dev`), sửa `assets/config.js` thay URL mẫu bằng URL thật, rồi commit và đẩy lên GitHub.
-10. Mở GitHub Pages → bấm **Đăng nhập bằng GitHub**. Chỉ tài khoản `Vodanhhp` được vào quản trị.
-
+10. Sửa `assets/config.js`, thay URL mẫu bằng URL Worker ở bước 4. Commit và đẩy thay đổi lên GitHub.
+11. Mở GitHub Pages → bấm **Đăng nhập bằng GitHub**. Chỉ tài khoản `Vodanhhp` được vào quản trị.
 GitHub App user token có thời hạn; Worker tự làm mới bằng refresh token ở phía máy chủ. Bạn không cần sao chép hoặc nhập token. Phiên quản trị được giữ tối đa 30 ngày và có thể đăng xuất bất cứ lúc nào.
 
 ### Giới hạn tải lên hiện tại
