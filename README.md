@@ -37,29 +37,39 @@ Hiện tại liên kết dùng mã ngắn dạng `?a=xxxxxx` trên địa chỉ 
 - `data/apps.json`: dữ liệu nội dung.
 - `.github/workflows/pages.yml`: triển khai tự động.
 
-## Đăng nhập quản trị không cần nhập token (Cloudflare Worker)
+## Đăng nhập quản trị không cần nhập token (GitHub App + Cloudflare Worker)
 
-Bản mới dùng GitHub OAuth qua Worker. GitHub access token được giữ ở Cloudflare KV phía máy chủ; trình duyệt chỉ giữ mã phiên ngẫu nhiên. Tài khoản được phép duy nhất: `Vodanhhp`.
+Bản quản trị dùng **GitHub App user authorization** qua Cloudflare Worker. GitHub token và refresh token được giữ ở Cloudflare KV phía máy chủ; trình duyệt chỉ giữ mã phiên ngẫu nhiên. App chỉ được cài vào repository `247-App-Store`, với quyền tối thiểu **Contents: Read and write** và **Metadata: Read-only**. Tài khoản được phép duy nhất: `Vodanhhp`.
 
 ### Cấu hình một lần
 
-1. Trong GitHub → Settings → Developer settings → OAuth Apps → New OAuth App:
-   - Application name: `247 App Store`
+1. Mở GitHub → Settings → Developer settings → **GitHub Apps** → New GitHub App.
+2. Điền:
+   - GitHub App name: `247 App Store Manager`
    - Homepage URL: `https://vodanhhp.github.io/247-App-Store/`
-   - Authorization callback URL: `https://<worker-name>.<account>.workers.dev/auth/callback`
-   - Sao chép Client ID; tạo Client Secret.
-2. Trong Cloudflare tạo KV namespace tên `247-APP-STORE-SESSIONS`.
-3. Cài Wrangler và đăng nhập Cloudflare, sau đó điền ID KV vào `wrangler.toml`.
-4. Đặt biến bí mật và triển khai:
+   - Callback URL: `https://<worker-name>.<account>.workers.dev/auth/callback`
+   - Enable **Request user authorization (OAuth) during installation**.
+   - Webhook: không bật nếu không dùng.
+3. Repository permissions:
+   - **Contents: Read and write**
+   - **Metadata: Read-only**
+   - Không cấp quyền khác.
+4. Tạo App, ghi lại **Client ID** và tạo **Client secret**.
+5. Trong mục Install App, cài App **chỉ cho repository `247-App-Store`**.
+6. Trong Cloudflare tạo KV namespace tên `247-APP-STORE-SESSIONS`.
+7. Cài Wrangler và đăng nhập Cloudflare, sau đó điền ID KV vào `wrangler.toml` (đổi tên từ `wrangler.toml.example`).
+8. Đặt `GITHUB_CLIENT_ID` trong vars và Client secret:
    ```sh
    npx wrangler secret put GITHUB_CLIENT_SECRET
    npx wrangler deploy
    ```
-   `GITHUB_CLIENT_ID` và `SITE_ORIGIN` được khai báo trong `wrangler.toml`.
-5. Trong `assets/admin.js`, đặt `API_BASE` thành địa chỉ Worker thực tế rồi commit/deploy GitHub Pages.
+9. Sau khi Worker được triển khai, sửa `assets/config.js`: thay URL mẫu bằng URL Worker thực tế rồi commit.
+10. Mở GitHub Pages → bấm **Đăng nhập bằng GitHub**. Chỉ tài khoản `Vodanhhp` được vào quản trị.
+
+GitHub App user token có thời hạn; Worker tự làm mới bằng refresh token ở phía máy chủ. Bạn không cần sao chép hoặc nhập token. Phiên quản trị tự hết hạn và có thể đăng xuất bất cứ lúc nào.
 
 ### Giới hạn tải lên hiện tại
 
 Worker hiện giới hạn mỗi lần tải lên 95 MB để nằm dưới giới hạn request body của Cloudflare Workers Free. Để hỗ trợ file lớn (hàng trăm MB đến GB), bước tiếp theo là chuyển phần lưu tệp sang Cloudflare R2 multipart upload. Catalog và các chức năng quản trị vẫn dùng GitHub.
 
-Không commit Client Secret, GitHub access token hoặc session key vào repository.
+Không commit Client Secret, GitHub access token, refresh token hoặc session key vào repository.
