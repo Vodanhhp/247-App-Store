@@ -36,3 +36,30 @@ Hiện tại liên kết dùng mã ngắn dạng `?a=xxxxxx` trên địa chỉ 
 - `assets/style.css`: giao diện tối giản.
 - `data/apps.json`: dữ liệu nội dung.
 - `.github/workflows/pages.yml`: triển khai tự động.
+
+## Đăng nhập quản trị không cần nhập token (Cloudflare Worker)
+
+Bản mới dùng GitHub OAuth qua Worker. GitHub access token được giữ ở Cloudflare KV phía máy chủ; trình duyệt chỉ giữ mã phiên ngẫu nhiên. Tài khoản được phép duy nhất: `Vodanhhp`.
+
+### Cấu hình một lần
+
+1. Trong GitHub → Settings → Developer settings → OAuth Apps → New OAuth App:
+   - Application name: `247 App Store`
+   - Homepage URL: `https://vodanhhp.github.io/247-App-Store/`
+   - Authorization callback URL: `https://<worker-name>.<account>.workers.dev/auth/callback`
+   - Sao chép Client ID; tạo Client Secret.
+2. Trong Cloudflare tạo KV namespace tên `247-APP-STORE-SESSIONS`.
+3. Cài Wrangler và đăng nhập Cloudflare, sau đó điền ID KV vào `wrangler.toml`.
+4. Đặt biến bí mật và triển khai:
+   ```sh
+   npx wrangler secret put GITHUB_CLIENT_SECRET
+   npx wrangler deploy
+   ```
+   `GITHUB_CLIENT_ID` và `SITE_ORIGIN` được khai báo trong `wrangler.toml`.
+5. Trong `assets/admin.js`, đặt `API_BASE` thành địa chỉ Worker thực tế rồi commit/deploy GitHub Pages.
+
+### Giới hạn tải lên hiện tại
+
+Worker hiện giới hạn mỗi lần tải lên 95 MB để nằm dưới giới hạn request body của Cloudflare Workers Free. Để hỗ trợ file lớn (hàng trăm MB đến GB), bước tiếp theo là chuyển phần lưu tệp sang Cloudflare R2 multipart upload. Catalog và các chức năng quản trị vẫn dùng GitHub.
+
+Không commit Client Secret, GitHub access token hoặc session key vào repository.
