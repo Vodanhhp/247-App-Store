@@ -8,7 +8,7 @@
 const OWNER = "Vodanhhp";
 const REPO = "247-App-Store";
 const BRANCH = "main";
-const SESSION_TTL = 60 * 60 * 24 * 30;
+const SESSION_TTL = 60 * 60 * 24 * 30;\nasync function refreshGitHubToken(env, s) {\n  if (!s.refresh_token || (s.refresh_exp && s.refresh_exp < Date.now())) throw new Error("Phiên GitHub đã hết hạn. Hãy đăng nhập lại.");\n  const r=await fetch("https://github.com/login/oauth/access_token",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({client_id:env.GITHUB_CLIENT_ID,client_secret:env.GITHUB_CLIENT_SECRET,grant_type:"refresh_token",refresh_token:s.refresh_token})});\n  const d=await r.json(); if(!r.ok||!d.access_token) throw new Error("Không thể làm mới phiên GitHub. Hãy đăng nhập lại.");\n  s.token=d.access_token; s.access_exp=Date.now()+((d.expires_in||28800)*1000);\n  if(d.refresh_token) s.refresh_token=d.refresh_token;\n  if(d.refresh_token_expires_in) s.refresh_exp=Date.now()+(d.refresh_token_expires_in*1000);\n  return s;\n}
 const MAX_UPLOAD_BYTES = 95 * 1024 * 1024; // Leave headroom below Cloudflare's 100 MB free-plan request limit.
 
 function cors(origin, env) {
@@ -72,7 +72,7 @@ async function handle(request, env) {
       const state=randomId(24);
       await env.SESSIONS.put("state:"+state,"1",{expirationTtl:600});
       const callback=url.origin+"/auth/callback";
-      const q=new URLSearchParams({client_id:env.GITHUB_CLIENT_ID,redirect_uri:callback,scope:"repo",state});
+      const q=new URLSearchParams({client_id:env.GITHUB_CLIENT_ID,redirect_uri:callback,state});
       return Response.redirect("https://github.com/login/oauth/authorize?"+q.toString(),302);
     }
     if(url.pathname==="/auth/callback" && request.method==="GET") {
