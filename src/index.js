@@ -100,7 +100,7 @@ async function handle(request, env) {
     }
     const s=await session(request,env);
     if(!s) return json({error:"Phiên đăng nhập đã hết hạn. Hãy đăng nhập GitHub lại."},401,headers);
-    if(url.pathname==="/api/catalog" && request.method==="GET") {
+    if(url.pathname==="/api/releases" && request.method==="GET") {\n      const releases=await gh(env,"/repos/"+OWNER+"/"+REPO+"/releases?per_page=100",{token:s.token});\n      return json({releases},200,headers);\n    }\n    if(url.pathname==="/api/catalog" && request.method==="GET") {
       const d=await gh(env,"/repos/"+OWNER+"/"+REPO+"/contents/data/apps.json?ref="+BRANCH,{token:s.token});
       return json({apps:JSON.parse(decodeB64(d.content)),sha:d.sha},200,headers);
     }
