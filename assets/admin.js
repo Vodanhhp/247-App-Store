@@ -44,12 +44,18 @@ async function loadCatalog(){
  render();status("save-status",changed?"Đã đồng bộ liên kết tải từ GitHub Releases.":"Dữ liệu đã cập nhật.");
 }
 async function refreshStats(){
- const d=await gh("/repos/"+OWNER+"/"+REPO+"/releases?per_page=100");
+ const [d,statsResponse]=await Promise.all([
+  gh("/repos/"+OWNER+"/"+REPO+"/releases?per_page=100"),
+  fetch(window.APPSTORE_COUNTER_URL,{headers:{"apikey":window.APPSTORE_COUNTER_KEY},cache:"no-store"})
+ ]);
+ if(!statsResponse.ok)throw Error("Không đọc được bộ đếm lượt nhấn tải từ Supabase.");
+ const stats=await statsResponse.json();
+ const counts=new Map((stats.counts||[]).map(x=>[x.app_id,Number(x.click_count)||0]));
  let changed=false;
  const releases=new Map((d||[]).map(rel=>[rel.tag_name,rel]));
  apps.forEach(a=>{
+  a.downloadCount=counts.get(a.shareId||a.id)||0;
   const rel=a.releaseTag?releases.get(a.releaseTag):null;
-  a.downloadCount=rel?(rel.assets||[]).reduce((n,x)=>n+(x.download_count||0),0):0;
   const asset=rel&&(rel.assets||[]).find(x=>!a.fileName||x.name===a.fileName);
   if(asset&&asset.browser_download_url&&a.downloadUrl!==asset.browser_download_url){a.downloadUrl=asset.browser_download_url;changed=true}
  });
