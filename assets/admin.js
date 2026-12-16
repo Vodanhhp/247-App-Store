@@ -111,7 +111,7 @@ $("app-form").onsubmit=async e=>{
  e.preventDefault();const b=$("save-app");b.disabled=true;
  try{
   const old=apps.find(x=>x.id===$("app-id").value),kind=$("app-kind").value;
-  const a={id:old?.id||"item-"+Date.now().toString(36),shareId:old?.shareId||Math.random().toString(36).slice(2,8),name:$("app-name").value.trim(),kind,version:$("app-version").value.trim(),icon:$("app-icon").value.trim()||"247",description:$("app-description").value.trim(),updated:new Date().toISOString(),published:$("app-published").checked,downloadUrl:old?.downloadUrl||"",releaseTag:old?.releaseTag||"",externalUrl:old?.externalUrl||"",downloadCount:old?.downloadCount||0};
+  const a={id:old?.id||"item-"+Date.now().toString(36),shareId:old?.shareId||Math.random().toString(36).slice(2,8),name:$("app-name").value.trim(),kind,version:$("app-version").value.trim(),icon:$("app-icon").value.trim()||"247",description:$("app-description").value.trim(),updated:new Date().toISOString(),published:$("app-published").checked,downloadUrl:old?.downloadUrl||"",releaseTag:old?.releaseTag||"",fileName:old?.fileName||"",externalUrl:old?.externalUrl||"",downloadCount:old?.downloadCount||0};
   const file=$("app-file").files[0],ext=$("app-url").value.trim();
   if(["APK","EXE"].includes(kind)&&!file&&!old?.downloadUrl)throw Error("Bạn cần chọn tệp để tải lên.");
   if(kind==="Website"&&!ext&&!old?.externalUrl)throw Error("Bạn cần nhập địa chỉ website.");
