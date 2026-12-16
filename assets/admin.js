@@ -81,22 +81,16 @@ async function saveCatalog(done){
  });
  catalogSha=d.content.sha;await refreshStats();render();status("save-status",done);
 }
-async function uploadRelease(file,a){
+async function prepareRelease(file,a){
  const tag="247-"+(a.shareId||a.id).toLowerCase().replace(/[^a-z0-9-]/g,"")+"-"+(a.version||"latest").toLowerCase().replace(/[^a-z0-9.-]/g,"");
- let release;
- try{release=await gh("/repos/"+OWNER+"/"+REPO+"/releases/tags/"+encodeURIComponent(tag))}
+ try{await gh("/repos/"+OWNER+"/"+REPO+"/releases/tags/"+encodeURIComponent(tag))}
  catch(e){
   if(!String(e.message).includes("Not Found"))throw e;
-  release=await gh("/repos/"+OWNER+"/"+REPO+"/releases",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tag_name:tag,name:a.name+" "+(a.version||""),body:"Phát hành từ 247 App Store",draft:false,prerelease:false,target_commitish:BRANCH})});
+  await gh("/repos/"+OWNER+"/"+REPO+"/releases",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tag_name:tag,name:a.name+" "+(a.version||""),body:"Phát hành từ 247 App Store",draft:false,prerelease:false,target_commitish:BRANCH})});
  }
- const old=(release.assets||[]).find(x=>x.name===file.name);
- if(old)await gh("/repos/"+OWNER+"/"+REPO+"/releases/assets/"+old.id,{method:"DELETE"});
- const uploadUrl=release.upload_url.split("{")[0]+"?name="+encodeURIComponent(file.name);
- const r=await fetch(uploadUrl,{method:"POST",headers:{...headers(),"Content-Type":file.type||"application/octet-stream"},body:file});
- const d=await r.json().catch(()=>({}));
- if(!r.ok)throw Error(d.message||"Không tải được tệp lên GitHub Releases.");
- return{url:d.browser_download_url,tag};
+ return{tag,url:"https://github.com/"+OWNER+"/"+REPO+"/releases/edit/"+encodeURIComponent(tag)};
 }
+
 $("app-form").onsubmit=async e=>{
  e.preventDefault();const b=$("save-app");b.disabled=true;
  try{
@@ -106,11 +100,11 @@ $("app-form").onsubmit=async e=>{
   if(["APK","EXE"].includes(kind)&&!file&&!old?.downloadUrl)throw Error("Bạn cần chọn tệp để tải lên.");
   if(kind==="Website"&&!ext&&!old?.externalUrl)throw Error("Bạn cần nhập địa chỉ website.");
   if(!["APK","EXE","Website"].includes(kind)&&!ext&&!old?.externalUrl&&!file&&!old?.downloadUrl)throw Error("Bạn cần nhập địa chỉ hoặc chọn tệp.");
-  if(file){status("save-status","Đang tải tệp lên GitHub Releases…");const u=await uploadRelease(file,a);a.downloadUrl=u.url;a.releaseTag=u.tag}
+  let releasePage="";if(file){status("save-status","Đang chuẩn bị trang phát hành GitHub…");const u=await prepareRelease(file,a);a.downloadUrl="";a.releaseTag=u.tag;a.fileName=file.name;releasePage=u.url}
   if(ext){a.externalUrl=ext;a.downloadUrl="";a.releaseTag=""}
   if(["APK","EXE"].includes(kind))a.externalUrl="";
   const i=apps.findIndex(x=>x.id===a.id);if(i>=0)apps[i]=a;else apps.unshift(a);
-  await saveCatalog("Đã lưu. Link chia sẻ đã sẵn sàng.");$("editor").hidden=true;$("dashboard").hidden=false;
+  await saveCatalog(file?"Đã lưu thông tin. Hãy tải tệp lên GitHub Releases.":"Đã lưu. Link chia sẻ đã sẵn sàng.");$("editor").hidden=true;$("dashboard").hidden=false;if(releasePage){$("release-upload-link").href=releasePage;$("release-upload-link").hidden=false;$("release-upload-link").textContent="Mở GitHub để tải "+file.name+" lên";}
  }catch(e){status("save-status",e.message,true)}
  finally{b.disabled=false}
 };
