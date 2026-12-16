@@ -13,7 +13,7 @@ const gh=async(path,opts={})=>{
 const status=(id,msg,error=false)=>{$(id).textContent=msg;$(id).classList.toggle("error",error)};
 const b64utf=s=>btoa(unescape(encodeURIComponent(s)));
 const fromB64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
-const shareUrl=a=>location.origin+location.pathname+"?a="+encodeURIComponent(a.shareId||a.id);
+const shareUrl=a=>location.origin+"/"+encodeURIComponent(a.shareId||a.id);
 function toggleKind(){const kind=$("app-kind").value,website=kind==="Website";$("file-area").hidden=website;$("url-area").hidden=kind==="APK"||kind==="EXE";$("app-file").required=false;$("app-url").required=website}
 $("app-kind").onchange=toggleKind;
 $("connect-github").onclick=async()=>{
