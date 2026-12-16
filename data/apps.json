@@ -4,15 +4,15 @@
     "shareId": "5v9upz",
     "name": "Qly Chi Tiêu",
     "kind": "APK",
-    "version": "",
+    "version": "1.0.1",
     "icon": "247",
-    "description": "",
-    "updated": "2026-12-16T12:43:15.730Z",
+    "description": "Ứng dụng quản lý chi tiêu",
+    "updated": "2026-12-16T16:07:35.556Z",
     "published": true,
-    "downloadUrl": "https://github.com/Vodanhhp/247-App-Store/releases/download/247-5v9upz-latest/Myfinance.apk",
-    "releaseTag": "247-5v9upz-latest",
-    "fileName": "Myfinance.apk",
+    "downloadUrl": "",
+    "releaseTag": "247-5v9upz-1.0.1",
+    "fileName": "app-debug.apk",
     "externalUrl": "",
-    "downloadCount": 0
+    "downloadCount": 3
   }
 ]
