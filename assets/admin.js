@@ -66,6 +66,7 @@ function render(){
  $("manage-list").innerHTML=rows;$("empty-list").hidden=apps.length>0;
 }
 function openEditor(a){
+ $("release-upload-link").hidden=true;
  $("editor").hidden=false;$("dashboard").hidden=true;$("app-form").reset();
  $("app-id").value=a?(a.id||""):"";$("app-name").value=a?.name||"";
  $("app-kind").value=a?.kind||((a?.platform==="Windows")?"EXE":"APK");
