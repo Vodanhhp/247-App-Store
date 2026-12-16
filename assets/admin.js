@@ -14,7 +14,7 @@ const status=(id,msg,error=false)=>{$(id).textContent=msg;$(id).classList.toggle
 const b64utf=s=>btoa(unescape(encodeURIComponent(s)));
 const fromB64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
 const shareUrl=a=>location.origin+location.pathname+"?a="+encodeURIComponent(a.shareId||a.id);
-function toggleKind(){const kind=$("app-kind").value;$("file-area").hidden=false;$("url-area").hidden=kind==="APK"||kind==="EXE";$("app-file").required=false;$("app-url").required=false}
+function toggleKind(){const kind=$("app-kind").value,website=kind==="Website";$("file-area").hidden=website;$("url-area").hidden=kind==="APK"||kind==="EXE";$("app-file").required=false;$("app-url").required=website}
 $("app-kind").onchange=toggleKind;
 $("connect-github").onclick=async()=>{
  const b=$("connect-github");b.disabled=true;
@@ -26,7 +26,7 @@ $("connect-github").onclick=async()=>{
   $("login-view").hidden=true;$("dashboard").hidden=false;$("logout").hidden=false;
   $("top-note").textContent="ĐÃ ĐĂNG NHẬP: "+me.login;
   await loadCatalog();
- }catch(e){token="";status("login-status",e.message,true)}
+ }catch(e){token="";$("dashboard").hidden=true;$("editor").hidden=true;$("login-view").hidden=false;$("logout").hidden=true;$("top-note").textContent="KHU VỰC QUẢN TRỊ";status("login-status",e.message,true)}
  finally{b.disabled=false}
 };
 $("logout").onclick=()=>{
