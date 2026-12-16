@@ -47,3 +47,5 @@ Repository → Settings → Pages → Build and deployment → Source: **GitHub 
 - `assets/app.js`: hiển thị trang chia sẻ.
 - `data/apps.json`: danh sách nội dung.
 - `.github/workflows/pages.yml`: kiểm tra và triển khai GitHub Pages.
+
+<!-- Deployment refresh: 2026-12-16 -->
