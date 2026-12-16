@@ -98,14 +98,10 @@ async function saveCatalog(done){
  });
  catalogSha=d.content.sha;await refreshStats();render();status("save-status",done);
 }
-async function prepareRelease(file,a){
+function prepareRelease(file,a){
  const tag="247-"+(a.shareId||a.id).toLowerCase().replace(/[^a-z0-9-]/g,"")+"-"+(a.version||"latest").toLowerCase().replace(/[^a-z0-9.-]/g,"");
- try{await gh("/repos/"+OWNER+"/"+REPO+"/releases/tags/"+encodeURIComponent(tag))}
- catch(e){
-  if(!String(e.message).includes("Not Found"))throw e;
-  await gh("/repos/"+OWNER+"/"+REPO+"/releases",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tag_name:tag,name:a.name+" "+(a.version||""),body:"Phát hành từ 247 App Store",draft:false,prerelease:false,target_commitish:BRANCH})});
- }
- return{tag,url:"https://github.com/"+OWNER+"/"+REPO+"/releases/edit/"+encodeURIComponent(tag)};
+ const title=encodeURIComponent(a.name+" "+(a.version||""));
+ return{tag,url:"https://github.com/"+OWNER+"/"+REPO+"/releases/new?tag="+encodeURIComponent(tag)+"&title="+title};
 }
 
 $("app-form").onsubmit=async e=>{
