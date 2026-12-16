@@ -39,15 +39,24 @@ async function loadCatalog(){
  status("save-status","Đang tải danh sách…");
  const d=await gh("/repos/"+OWNER+"/"+REPO+"/contents/data/apps.json?ref="+BRANCH);
  catalogSha=d.sha;apps=JSON.parse(fromB64(d.content));
- await refreshStats();render();status("save-status","Dữ liệu đã cập nhật.");
+ const changed=await refreshStats();
+ if(changed)await persistCatalogOnly();
+ render();status("save-status",changed?"Đã đồng bộ liên kết tải từ GitHub Releases.":"Dữ liệu đã cập nhật.");
 }
 async function refreshStats(){
  const d=await gh("/repos/"+OWNER+"/"+REPO+"/releases?per_page=100");
- const counts=new Map((d||[]).map(rel=>[rel.tag_name,(rel.assets||[]).reduce((n,x)=>n+(x.download_count||0),0)]));
- apps.forEach(a=>a.downloadCount=a.releaseTag?(counts.get(a.releaseTag)||0):0);
+ let changed=false;
+ const releases=new Map((d||[]).map(rel=>[rel.tag_name,rel]));
+ apps.forEach(a=>{
+  const rel=a.releaseTag?releases.get(a.releaseTag):null;
+  a.downloadCount=rel?(rel.assets||[]).reduce((n,x)=>n+(x.download_count||0),0):0;
+  const asset=rel&&(rel.assets||[]).find(x=>!a.fileName||x.name===a.fileName);
+  if(asset&&asset.browser_download_url&&a.downloadUrl!==asset.browser_download_url){a.downloadUrl=asset.browser_download_url;changed=true}
+ });
  $("stat-apps").textContent=apps.length;
  $("stat-downloads").textContent=apps.reduce((n,a)=>n+(a.downloadCount||0),0).toLocaleString("vi-VN");
  $("stat-published").textContent=apps.filter(a=>a.published!==false).length;
+ return changed;
 }
 function render(){
  const rows=apps.map((a,i)=>{
@@ -74,6 +83,13 @@ $("manage-list").onclick=e=>{
  if(del){const i=+del.dataset.delete;if(!confirm("Xóa "+apps[i].name+" khỏi danh sách? Tệp trên GitHub Releases vẫn được giữ nguyên."))return;apps.splice(i,1);saveCatalog("Đã xóa mục.").catch(e=>status("save-status",e.message,true))}
 };
 $("refresh-list").onclick=()=>loadCatalog().catch(e=>status("save-status",e.message,true));
+async function persistCatalogOnly(){
+ const d=await gh("/repos/"+OWNER+"/"+REPO+"/contents/data/apps.json?ref="+BRANCH,{
+  method:"PUT",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({message:"Sync 247 App Store release links",content:b64utf(JSON.stringify(apps,null,2)+"\n"),sha:catalogSha,branch:BRANCH})
+ });
+ catalogSha=d.content.sha;
+}
 async function saveCatalog(done){
  const d=await gh("/repos/"+OWNER+"/"+REPO+"/contents/data/apps.json?ref="+BRANCH,{
   method:"PUT",headers:{"Content-Type":"application/json"},
