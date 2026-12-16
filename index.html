@@ -7,6 +7,16 @@
 <section id="dashboard" hidden>
 <div class="page-heading"><div><div class="eyebrow">TỔNG QUAN</div><h1>Quản lý tệp & ứng dụng</h1><p>Thêm một lần, chia sẻ link riêng cho từng mục.</p></div><button id="add-new" class="primary">＋ Thêm mới</button></div>
 <div class="stats"><article><span>Tổng mục</span><strong id="stat-apps">0</strong></article><article><span>Tổng lượt nhấn tải</span><strong id="stat-downloads">0</strong></article><article><span>Đang phát hành</span><strong id="stat-published">0</strong></article></div>
+<section class="site-analytics-panel">
+<div class="table-head"><h2>Thống kê website</h2><button id="refresh-site-stats" class="secondary">↻ Cập nhật</button></div>
+<div class="site-stats-grid">
+<article><span>Việc làm Hải Phòng</span><strong id="site-jobs-total">0</strong><small>Hôm nay: <b id="site-jobs-today">0</b></small></article>
+<article><span>LotoLab</span><strong id="site-loto-total">0</strong><small>Hôm nay: <b id="site-loto-today">0</b></small></article>
+</div>
+<div class="table-head site-daily-heading"><h3>Lượt truy cập 14 ngày gần nhất</h3><span id="site-analytics-status" class="status">Đang chờ dữ liệu…</span></div>
+<div class="table-wrap"><table><thead><tr><th>Ngày</th><th>Việc làm Hải Phòng</th><th>LotoLab</th><th>Tổng</th></tr></thead><tbody id="site-daily-list"></tbody></table></div>
+<p class="site-analytics-note">Đếm lượt tải trang khi người dùng mở website (page view), không thu thập địa chỉ IP hay thông tin cá nhân.</p>
+</section>
 <div class="table-head"><h2>Danh sách đã quản lý</h2><div><button id="refresh-list" class="secondary">↻ Làm mới / đồng bộ</button> <a id="release-upload-link" class="secondary" href="#" target="_blank" rel="noopener" hidden>Tiếp tục tải tệp lên GitHub</a></div></div>
 <div class="table-wrap"><table><thead><tr><th>Tên</th><th>Loại</th><th>Phiên bản</th><th>Lượt nhấn tải</th><th>Liên kết chia sẻ</th><th></th></tr></thead><tbody id="manage-list"></tbody></table><div id="empty-list" class="empty">Chưa có mục nào. Chọn “Thêm mới” để bắt đầu.</div></div>
 </section>
