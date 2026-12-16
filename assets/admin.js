@@ -25,7 +25,7 @@ $("connect-github").onclick=async()=>{
   if((me.login||"").toLowerCase()!==OWNER.toLowerCase())throw Error("Token phải thuộc tài khoản GitHub Vodanhhp.");
   $("login-view").hidden=true;$("dashboard").hidden=false;$("logout").hidden=false;
   $("top-note").textContent="ĐÃ ĐĂNG NHẬP: "+me.login;
-  await loadCatalog();
+  loadCatalog().catch(e=>status("save-status","Đăng nhập GitHub thành công, nhưng tải dữ liệu bị lỗi: "+e.message,true));
  }catch(e){token="";$("dashboard").hidden=true;$("editor").hidden=true;$("login-view").hidden=false;$("logout").hidden=true;$("top-note").textContent="KHU VỰC QUẢN TRỊ";status("login-status",e.message,true)}
  finally{b.disabled=false}
 };
