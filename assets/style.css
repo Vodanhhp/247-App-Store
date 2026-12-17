@@ -323,3 +323,22 @@ body:has(#share-view:not([hidden])) footer span{color:#667383}
   body:has(#share-view:not([hidden])) .share-card{padding:27px 22px 24px}
   body:has(#share-view:not([hidden])) .share-card h1{font-size:24px}
 }
+
+/* Share page: restore the trusted 247 green download action */
+body:has(#share-view:not([hidden])) .share-action{
+  background:#166534;
+  border-color:#166534;
+  color:#fff;
+}
+body:has(#share-view:not([hidden])) .share-action:hover{
+  background:#14532d;
+  border-color:#14532d;
+}
+body:has(#share-view:not([hidden])) .share-action:focus-visible{
+  outline:3px solid rgba(22,101,52,.25);
+  outline-offset:3px;
+}
+body:has(#share-view:not([hidden])) .share-action[aria-busy="true"]{
+  background:#4b7b5a;
+  border-color:#4b7b5a;
+}
