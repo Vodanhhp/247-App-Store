@@ -1,5 +1,21 @@
 [
   {
+    "id": "item-mxs2omx0",
+    "shareId": "3w3dwj",
+    "name": "ZoomControl",
+    "kind": "EXE",
+    "version": "1.0.0",
+    "icon": "247",
+    "description": "Ứng dụng quản lý Micro/Camera trong họp Zoom dành cho Host",
+    "updated": "2026-12-17T21:29:48.804Z",
+    "published": true,
+    "downloadUrl": "",
+    "releaseTag": "247-3w3dwj-1.0.0",
+    "fileName": "ZoomControl.rar",
+    "externalUrl": "",
+    "downloadCount": 0
+  },
+  {
     "id": "item-mxq47uwg",
     "shareId": "5v9upz",
     "name": "Myfinance- Quản Lý Chi Tiêu",
@@ -13,6 +29,6 @@
     "releaseTag": "247-5v9upz-1.0.2",
     "fileName": "app-debug.apk",
     "externalUrl": "",
-    "downloadCount": 12
+    "downloadCount": 14
   }
 ]
