@@ -208,3 +208,15 @@ tbody tr:hover{background:rgba(239,209,148,.035)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Centered footer tagline */
+footer{
+  width:100%;
+  padding:22px 16px 26px;
+  text-align:center;
+  color:var(--color-muted);
+  font:500 11px/1.6 var(--font-sans);
+  letter-spacing:.2px;
+}
+footer span{color:var(--color-accent);margin-left:3px}
