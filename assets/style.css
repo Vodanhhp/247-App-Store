@@ -220,3 +220,106 @@ footer{
   letter-spacing:.2px;
 }
 footer span{color:var(--color-accent);margin-left:3px}
+
+
+/* 247 share/download page — restrained, trustworthy presentation */
+body:has(#share-view:not([hidden])){
+  color-scheme:light;
+  background:#f3f5f7;
+  color:#202833;
+  background-image:linear-gradient(180deg,#f7f8fa 0%,#eef1f4 100%);
+}
+body:has(#share-view:not([hidden])) .topbar{
+  position:relative;
+  background:#fff;
+  border-bottom:1px solid #e2e6eb;
+  box-shadow:0 1px 3px rgba(15,23,42,.035);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+body:has(#share-view:not([hidden])) .brand{color:#202833}
+body:has(#share-view:not([hidden])) .brand-mark,
+body:has(#share-view:not([hidden])) .share-card .brand-mark{
+  background:#263442;
+  color:#fff;
+  box-shadow:none;
+}
+body:has(#share-view:not([hidden])) .top-note{display:none}
+body:has(#share-view:not([hidden])) .share-container{
+  min-height:calc(100vh - 150px);
+  padding:38px 18px 54px;
+}
+body:has(#share-view:not([hidden])) .share-card{
+  width:min(480px,100%);
+  padding:34px 36px 30px;
+  text-align:left;
+  background:#fff;
+  color:#202833;
+  border:1px solid #e1e5ea;
+  border-radius:16px;
+  box-shadow:0 12px 36px rgba(25,39,52,.075);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+body:has(#share-view:not([hidden])) .share-card .brand-mark{
+  width:46px;height:42px;margin:0 0 25px;
+  border-radius:10px;font:800 14px var(--font-sans);
+}
+body:has(#share-view:not([hidden])) .share-card .eyebrow{
+  color:#647181;font-size:10px;letter-spacing:1.25px;
+}
+body:has(#share-view:not([hidden])) .share-card h1{
+  margin:9px 0 8px;
+  color:#182431;
+  font:700 27px/1.25 var(--font-sans);
+  letter-spacing:-.55px;
+}
+body:has(#share-view:not([hidden])) .share-card p{
+  color:#5f6b78;font-size:13px;line-height:1.7;
+}
+body:has(#share-view:not([hidden])) .share-meta{
+  display:inline-flex;
+  align-items:center;
+  margin:14px 0 5px;
+  padding:6px 10px;
+  border:1px solid #e4e8ed;
+  border-radius:7px;
+  background:#f7f8fa;
+  color:#586575;
+  font-size:11px;font-weight:600;
+}
+body:has(#share-view:not([hidden])) .share-action{
+  display:flex;align-items:center;justify-content:center;
+  min-height:48px;margin-top:22px;padding:13px 18px;
+  border:1px solid #263b50;border-radius:9px;
+  background:#263b50;color:#fff;
+  box-shadow:0 3px 8px rgba(38,59,80,.12);
+  font-size:13px;font-weight:700;letter-spacing:.1px;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+body:has(#share-view:not([hidden])) .share-action:hover{
+  background:#1d2e40;border-color:#1d2e40;transform:translateY(-1px);
+}
+body:has(#share-view:not([hidden])) .share-action[aria-busy="true"]{
+  background:#536273;border-color:#536273;
+}
+body:has(#share-view:not([hidden])) .share-note{
+  margin-top:12px;color:#7a8591;font-size:11px!important;
+}
+body:has(#share-view:not([hidden])) .install-help{
+  margin-top:22px;padding:17px;
+  background:#f6f8fa;border:1px solid #e3e8ed;border-radius:10px;
+  color:#3f4b57;font-size:12px;line-height:1.7;
+}
+body:has(#share-view:not([hidden])) .install-help>strong{
+  color:#263b50;font-size:12px;
+}
+body:has(#share-view:not([hidden])) .install-help b{color:#263b50}
+body:has(#share-view:not([hidden])) .install-help .install-safety{color:#78838e}
+body:has(#share-view:not([hidden])) footer{color:#89939e}
+body:has(#share-view:not([hidden])) footer span{color:#667383}
+@media(max-width:520px){
+  body:has(#share-view:not([hidden])) .share-container{padding:24px 14px 38px}
+  body:has(#share-view:not([hidden])) .share-card{padding:27px 22px 24px}
+  body:has(#share-view:not([hidden])) .share-card h1{font-size:24px}
+}
