@@ -1,62 +1,107 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#166534">
-  <meta name="description" content="Voice Vocal Studio – phần mềm xử lý giọng hát và giọng nói theo thời gian thực. Giao diện mới, hiện đang miễn phí trải nghiệm.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Voice Vocal Studio – Giao diện mới">
-  <meta property="og:description" content="Hát hay hơn – Truyền cảm hơn. Khám phá phiên bản giao diện mới và tải miễn phí.">
-  <title>Voice Vocal Studio – Giao diện mới | 247Store</title>
-  <style>
-    :root{color-scheme:light;--green:#166534;--green2:#14532d;--ink:#1d2935;--muted:#657180;--line:#e3e8ed;--bg:#f3f6f4}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#f7faf8 0%,#edf3ef 100%);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
-    header{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(20px,calc((100% - 1040px)/2));gap:11px}
-    .logo{width:38px;height:34px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:850}
-    .brand{font-weight:750;letter-spacing:.1px}
-    .store{margin-left:auto;color:#75818d;font-size:12px}
-    main{width:min(760px,calc(100% - 32px));margin:54px auto 42px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 14px 38px rgba(24,45,34,.07)}
-    .eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.5px}
-    h1{margin:12px 0 8px;font-size:clamp(28px,5vw,40px);line-height:1.2;letter-spacing:-1px}
-    h1 a{color:inherit;text-decoration:none;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:6px}
-    h1 a:hover{text-decoration:underline}
-    .tagline{margin:0;color:var(--green);font-weight:700;font-size:16px}
-    .intro{margin:22px 0;color:var(--muted);font-size:15px}
-    .features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
-    .feature{padding:14px 15px;border:1px solid var(--line);border-radius:11px;background:#fbfcfb}
-    .feature strong{display:block;font-size:13px;margin-bottom:3px}
-    .feature span{color:var(--muted);font-size:12px}
-    .free{display:inline-flex;align-items:center;gap:8px;margin:8px 0 20px;padding:7px 12px;border-radius:999px;background:#eaf5ed;color:var(--green);font-size:12px;font-weight:800}
-    .hint{margin:17px 0 0;color:#7a8590;font-size:11px}
-    footer{text-align:center;padding:0 16px 26px;color:#89939e;font-size:11px}
-    @media(max-width:560px){header{padding:0 16px}.store{font-size:11px}main{margin:28px auto}.features{grid-template-columns:1fr}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225">
+<meta name="description" content="Voice Vocal Studio – phòng xử lý giọng hát và giọng nói trên Windows. EQ, AutoTune, Compressor, Reverb, Echo và nhiều công cụ vocal trong một giao diện trực quan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voice Vocal Studio | Hát hay hơn – Truyền cảm hơn">
+<meta property="og:description" content="Khám phá bộ công cụ xử lý giọng hát và giọng nói dành cho Windows. Miễn phí trải nghiệm.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Vodanhhp/Voice-Vocal-Studio/main/1795831089643_2291163614030686520_4859390399168450179_383d1a00bca4bf6b71e05dc57a6bb593.jpg">
+<title>Voice Vocal Studio – Phòng thu giọng hát trên máy tính | 247Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071225;--panel:#0d1c34;--panel2:#102541;--line:rgba(157,190,255,.16);--text:#edf5ff;--muted:#9eb1cc;--cyan:#57d9ff;--blue:#5e8cff;--green:#52e0a0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,#1b3760 0,#0a1830 42%,var(--bg) 76%);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.65}
+a{color:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;border-bottom:1px solid rgba(173,204,255,.1);background:rgba(5,15,31,.55);backdrop-filter:blur(16px)}
+.nav{display:flex;align-items:center;gap:13px}
+.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#78eaff,#4673e8);display:grid;place-items:center;color:#071225;font-weight:900;font-size:15px;box-shadow:0 0 28px #50cfff35}
+.brand{font-size:15px;font-weight:800;letter-spacing:.2px}.brand small{display:block;font-size:10px;color:#8fa8c9;font-weight:500;letter-spacing:1.8px}
+.navright{margin-left:auto;color:#9fb4d1;font-size:12px}
+.hero{text-align:center;padding:76px 0 34px}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #55d8ff45;border-radius:999px;color:#8de9ff;background:#45cfff10;font-size:11px;font-weight:800;letter-spacing:1.3px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(36px,6.4vw,70px);line-height:1.1;letter-spacing:-2.6px;margin:22px 0 12px;font-weight:900}
+h1 span{background:linear-gradient(100deg,#fff 10%,#83e9ff 48%,#8ca8ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-size:clamp(16px,2.2vw,21px);font-weight:600;color:#b9cce6;margin:0}
+.lead{max-width:760px;margin:19px auto 0;color:var(--muted);font-size:14px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:11px;margin:29px auto 0;padding:15px 27px;border-radius:12px;text-decoration:none;color:#061528;font-weight:900;font-size:13px;letter-spacing:.5px;background:linear-gradient(110deg,#73e7ff,#72a8ff 65%,#a4b7ff);box-shadow:0 12px 34px #48bfff35;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 16px 42px #48bfff55}
+.cta svg{width:17px;height:17px}
+.note{margin-top:11px;color:#8198b7;font-size:11px}
+.screen-wrap{position:relative;margin:49px auto 0;max-width:1100px;padding:10px;border:1px solid #8abaff35;border-radius:19px;background:linear-gradient(135deg,#6ccfff20,#718bff12);box-shadow:0 30px 90px #0008,0 0 70px #3e9cff12}
+.screen-wrap:before{content:"";position:absolute;inset:-1px;border-radius:20px;background:linear-gradient(110deg,#75e5ff66,transparent 38%,#8b9dff55);opacity:.38;pointer-events:none}
+.screen{display:block;width:100%;height:auto;border-radius:11px;border:1px solid #b5d7ff25;background:#09152a}
+.section{padding:78px 0}
+.section-head{text-align:center;max-width:730px;margin:0 auto 34px}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--cyan)}
+h2{font-size:clamp(25px,4vw,38px);line-height:1.2;letter-spacing:-1px;margin:10px 0 12px}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{min-height:178px;padding:21px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#142844c9,#0b1930e8);box-shadow:inset 0 1px #ffffff08;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-4px);border-color:#69dfff70}
+.ico{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:linear-gradient(140deg,#5edcff25,#8e9dff20);border:1px solid #78dfff30;margin-bottom:15px}
+.tile h3{font-size:14px;margin:0 0 7px}.tile p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}
+.workflow{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.workflow-card{border:1px solid var(--line);border-radius:18px;padding:27px;background:linear-gradient(145deg,#142947,#0b192e)}
+.workflow-card h3{margin:0 0 10px;font-size:17px}.workflow-card p{margin:0;color:var(--muted);font-size:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{padding:7px 11px;border:1px solid #7bafff30;border-radius:8px;background:#6caeff10;color:#c8ddff;font-size:10px;font-weight:700}
+.bottom{text-align:center;padding:64px 20px 74px;border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 100%,#18345a80,transparent 70%)}
+.bottom h2{margin-top:0}.bottom p{color:var(--muted);font-size:13px}
+footer{border-top:1px solid #ffffff10;padding:22px 0;color:#7187a6;font-size:10px;text-align:center}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}header{height:66px}.hero{padding:56px 0 20px}h1{letter-spacing:-1.6px}.screen-wrap{margin-top:34px;padding:5px;border-radius:12px}.screen{border-radius:8px}.section{padding:56px 0}.grid{gap:10px}.tile{padding:16px;min-height:165px}.navright{font-size:10px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">247</div>
-    <div class="brand">247Store</div>
-    <div class="store">Giới thiệu phần mềm</div>
-  </header>
-  <main>
-    <article class="card">
-      <div class="eyebrow">PHIÊN BẢN GIAO DIỆN MỚI</div>
-      <h1><a href="https://247store.vieclamhp247.com/sqn4vi" title="Mở trang tải Voice Vocal Studio">VOICE VOCAL STUDIO</a></h1>
-      <p class="tagline">Hát hay hơn – Truyền cảm hơn!</p>
-      <p class="intro">Voice Vocal Studio là phần mềm xử lý giọng hát và giọng nói theo thời gian thực trên máy tính Windows. Phiên bản mới được chỉnh sửa giao diện theo hướng trực quan, gọn gàng và dễ sử dụng hơn.</p>
-      <div class="features">
-        <div class="feature"><strong>🎤 Ca hát & livestream</strong><span>Hỗ trợ karaoke, ca hát online và phát trực tiếp.</span></div>
-        <div class="feature"><strong>🎙️ Thu âm & chỉnh sửa</strong><span>Xử lý giọng hát trong quá trình thu âm và biên tập.</span></div>
-        <div class="feature"><strong>🎬 Lồng tiếng & thuyết minh</strong><span>Phù hợp làm video, nội dung và giọng đọc.</span></div>
-        <div class="feature"><strong>🎚️ Hiệu ứng vocal</strong><span>AutoTune, Reverb, Echo, Compressor và các công cụ xử lý giọng.</span></div>
-      </div>
-      <div class="free">✓ MIỄN PHÍ TRẢI NGHIỆM</div>
-      <p class="hint">Nhấn vào tên <strong>VOICE VOCAL STUDIO</strong> phía trên để mở trang tải phần mềm trên 247Store.</p>
-    </article>
-  </main>
-  <footer>247Store · Voice Vocal Studio · Phát triển bởi Tuấn Lương</footer>
+<header><div class="wrap nav"><div class="mark">247</div><div class="brand">247STORE<small>SOFTWARE SHOWCASE</small></div><div class="navright">Giới thiệu sản phẩm · Windows</div></div></header>
+<main>
+<section class="hero wrap">
+<div class="kicker"><span class="pulse"></span> PHIÊN BẢN GIAO DIỆN MỚI · MIỄN PHÍ TRẢI NGHIỆM</div>
+<h1><span>VOICE VOCAL STUDIO</span></h1>
+<p class="tagline">Hát hay hơn – Truyền cảm hơn.</p>
+<p class="lead">Một phòng xử lý giọng hát và giọng nói ngay trên máy tính Windows. Kết hợp các công cụ tinh chỉnh âm thanh, hiệu ứng vocal và điều khiển trực quan trong cùng một giao diện.</p>
+<a class="cta" href="https://247store.vieclamhp247.com/sqn4vi">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+TẢI VOICE VOCAL STUDIO
+</a>
+<div class="note">Nhấn nút để mở trang tải phần mềm trên 247Store.</div>
+<div class="screen-wrap"><img class="screen" src="https://raw.githubusercontent.com/Vodanhhp/Voice-Vocal-Studio/main/1795831089643_2291163614030686520_4859390399168450179_383d1a00bca4bf6b71e05dc57a6bb593.jpg" alt="Giao diện Voice Vocal Studio trên Windows" loading="eager"></div>
+</section>
+<section class="section wrap">
+<div class="section-head"><div class="eyebrow">BỘ CÔNG CỤ XỬ LÝ ÂM THANH</div><h2>Mọi tinh chỉnh cần thiết, trong tầm tay</h2><p>Giao diện tập trung vào các bộ xử lý quan trọng, giúp bạn kiểm soát chất âm và tạo màu sắc riêng cho giọng hát hoặc giọng nói.</p></div>
+<div class="grid">
+<div class="tile"><div class="ico">〰️</div><h3>Equalizer nhiều dải</h3><p>Tinh chỉnh các vùng tần số từ âm trầm đến âm cao để định hình màu giọng.</p></div>
+<div class="tile"><div class="ico">🎚️</div><h3>Nén âm thanh</h3><p>Compressor giúp kiểm soát độ chênh lệch âm lượng, giữ giọng ổn định hơn.</p></div>
+<div class="tile"><div class="ico">🛡️</div><h3>Giảm nhiễu & De-Esser</h3><p>Hỗ trợ kiểm soát tiếng ồn nền và giảm âm xì, âm gắt trong giọng nói.</p></div>
+<div class="tile"><div class="ico">🌌</div><h3>Echo & Reverb</h3><p>Tạo độ vang, chiều sâu và không gian cho giọng hát.</p></div>
+<div class="tile"><div class="ico">🎤</div><h3>Vocal Enhancement</h3><p>Các công cụ làm dày, làm rõ và cải thiện cảm nhận tổng thể của giọng.</p></div>
+<div class="tile"><div class="ico">🎼</div><h3>AutoTune</h3><p>Hỗ trợ hiệu chỉnh cao độ, tạo màu sắc vocal theo phong cách mong muốn.</p></div>
+<div class="tile"><div class="ico">🔊</div><h3>Input / Output</h3><p>Điều chỉnh mức tín hiệu đầu vào, đầu ra và theo dõi âm thanh.</p></div>
+<div class="tile"><div class="ico">💾</div><h3>Preset & tinh chỉnh</h3><p>Lưu cấu hình yêu thích, lựa chọn nhanh và tiếp tục hoàn thiện chất âm.</p></div>
+</div>
+</section>
+<section class="section wrap">
+<div class="section-head"><div class="eyebrow">DÀNH CHO NHIỀU NHU CẦU</div><h2>Một công cụ – nhiều cách sử dụng</h2><p>Không chỉ dành cho karaoke, Voice Vocal Studio còn phù hợp với những công việc cần giọng nói rõ ràng và giàu cảm xúc.</p></div>
+<div class="workflow">
+<div class="workflow-card"><h3>🎶 Ca hát, karaoke & livestream</h3><p>Tinh chỉnh giọng hát, thêm hiệu ứng và kiểm soát âm lượng khi ca hát online hoặc phát trực tiếp.</p><div class="pills"><span class="pill">Karaoke online</span><span class="pill">Livestream</span><span class="pill">Hát trực tiếp</span></div></div>
+<div class="workflow-card"><h3>🎙️ Thu âm & sáng tạo nội dung</h3><p>Hỗ trợ xử lý giọng đọc, lời thoại, lồng tiếng và thuyết minh cho video hoặc nội dung số.</p><div class="pills"><span class="pill">Thu âm</span><span class="pill">Lồng tiếng</span><span class="pill">Thuyết minh</span></div></div>
+</div>
+</section>
+<section class="bottom">
+<div class="wrap"><div class="eyebrow">SẴN SÀNG TRẢI NGHIỆM?</div><h2>Khám phá Voice Vocal Studio</h2><p>Tải phần mềm và tự mình trải nghiệm các công cụ xử lý giọng hát, giọng nói.</p>
+<a class="cta" href="https://247store.vieclamhp247.com/sqn4vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>TẢI VOICE VOCAL STUDIO</a>
+</div>
+</section>
+</main>
+<footer><div class="wrap">247Store · Voice Vocal Studio · Phát triển bởi Tuấn Lương</div></footer>
 </body>
 </html>
