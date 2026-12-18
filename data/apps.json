@@ -1,5 +1,21 @@
 [
   {
+    "id": "item-mxt90rgu",
+    "shareId": "sqn4vi",
+    "name": "Voice Vocal Studio",
+    "kind": "EXE",
+    "version": "1.0.0",
+    "icon": "247",
+    "description": "Voice Vocal Studio – Phần mềm xử lý giọng hát trực tiếp trên Windows 🎤",
+    "updated": "2026-12-18T17:14:58.446Z",
+    "published": true,
+    "downloadUrl": "",
+    "releaseTag": "247-sqn4vi-1.0.0",
+    "fileName": "VoiceVocalStudio_Setup.rar",
+    "externalUrl": "",
+    "downloadCount": 0
+  },
+  {
     "id": "item-mxs2omx0",
     "shareId": "3w3dwj",
     "name": "ZoomControl",
@@ -13,7 +29,7 @@
     "releaseTag": "247-3w3dwj-1.0.0",
     "fileName": "ZoomControl.rar",
     "externalUrl": "",
-    "downloadCount": 0
+    "downloadCount": 2
   },
   {
     "id": "item-mxq47uwg",
