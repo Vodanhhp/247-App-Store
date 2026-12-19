@@ -13,7 +13,7 @@
     "releaseTag": "247-sqn4vi-1.0.0",
     "fileName": "VoiceVocalStudio_Setup.rar",
     "externalUrl": "",
-    "downloadCount": 0
+    "downloadCount": 1
   },
   {
     "id": "item-mxs2omx0",
@@ -39,9 +39,9 @@
     "version": "1.0.2",
     "icon": "247",
     "description": "Ứng dụng quản lý chi tiêu",
-    "updated": "2026-12-17T13:42:44.979Z",
+    "updated": "2026-12-19T03:37:35.620Z",
     "published": true,
-    "downloadUrl": "https://github.com/Vodanhhp/247-App-Store/releases/download/247-5v9upz-1.0.2/app-debug.apk",
+    "downloadUrl": "",
     "releaseTag": "247-5v9upz-1.0.2",
     "fileName": "app-debug.apk",
     "externalUrl": "",
