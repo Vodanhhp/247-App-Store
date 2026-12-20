@@ -13,7 +13,7 @@
     "releaseTag": "247-sqn4vi-1.0.0",
     "fileName": "VoiceVocalStudio_Setup.rar",
     "externalUrl": "",
-    "downloadCount": 1
+    "downloadCount": 2
   },
   {
     "id": "item-mxs2omx0",
@@ -36,15 +36,15 @@
     "shareId": "5v9upz",
     "name": "Myfinance- Quản Lý Chi Tiêu",
     "kind": "APK",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "icon": "247",
     "description": "Ứng dụng quản lý chi tiêu",
-    "updated": "2026-12-19T03:41:12.455Z",
+    "updated": "2026-12-20T14:49:19.916Z",
     "published": true,
-    "downloadUrl": "https://github.com/Vodanhhp/247-App-Store/releases/download/247-5v9upz-1.0.3/app-debug.apk",
-    "releaseTag": "247-5v9upz-1.0.3",
-    "fileName": "app-debug.apk",
+    "downloadUrl": "",
+    "releaseTag": "247-5v9upz-1.0.4",
+    "fileName": "MyFinance-debug.apk",
     "externalUrl": "",
-    "downloadCount": 14
+    "downloadCount": 15
   }
 ]
