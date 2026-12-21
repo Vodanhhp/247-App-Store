@@ -36,15 +36,15 @@
     "shareId": "5v9upz",
     "name": "Myfinance- Quản Lý Chi Tiêu",
     "kind": "APK",
-    "version": "1.0.4",
+    "version": "2.0.4",
     "icon": "247",
     "description": "Ứng dụng quản lý chi tiêu",
-    "updated": "2026-12-20T14:49:19.916Z",
+    "updated": "2026-12-21T21:11:11.055Z",
     "published": true,
-    "downloadUrl": "https://github.com/Vodanhhp/247-App-Store/releases/download/247-5v9upz-1.0.4/MyFinance-debug.apk",
-    "releaseTag": "247-5v9upz-1.0.4",
-    "fileName": "MyFinance-debug.apk",
+    "downloadUrl": "",
+    "releaseTag": "247-5v9upz-2.0.4",
+    "fileName": "MyFinance-debug-20261221.apk",
     "externalUrl": "",
-    "downloadCount": 15
+    "downloadCount": 16
   }
 ]
