@@ -1,5 +1,21 @@
 [
   {
+    "id": "item-my5u1rf3",
+    "shareId": "giaspw",
+    "name": "Sổ tay sửa chữa",
+    "kind": "APK",
+    "version": "1.0.0",
+    "icon": "247",
+    "description": "Sổ tay sửa chữa máy công nghiệp",
+    "updated": "2026-12-27T12:36:51.087Z",
+    "published": true,
+    "downloadUrl": "",
+    "releaseTag": "247-giaspw-1.0.0",
+    "fileName": "Repair-Handbook.apk",
+    "externalUrl": "",
+    "downloadCount": 0
+  },
+  {
     "id": "item-my5ty4kg",
     "shareId": "dggl6z",
     "name": "Sổ  tay sửa chữa thiết bị điện CN",
