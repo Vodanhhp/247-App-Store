@@ -13,7 +13,7 @@
     "releaseTag": "247-giaspw-1.0.0",
     "fileName": "Repair-Handbook.apk",
     "externalUrl": "",
-    "downloadCount": 0
+    "downloadCount": 1
   },
   {
     "id": "item-mxt90rgu",
@@ -52,14 +52,14 @@
     "shareId": "5v9upz",
     "name": "Myfinance- Quản Lý Chi Tiêu",
     "kind": "APK",
-    "version": "3.0.9",
+    "version": "12.0.5",
     "icon": "247",
     "description": "Ứng dụng quản lý chi tiêu",
-    "updated": "2026-12-22T11:50:02.408Z",
+    "updated": "2026-12-31T14:54:12.828Z",
     "published": true,
-    "downloadUrl": "https://github.com/Vodanhhp/247-App-Store/releases/download/247-5v9upz-3.0.9/MyFinance-debug-20261221.apk",
-    "releaseTag": "247-5v9upz-3.0.9",
-    "fileName": "MyFinance-debug-20261221.apk",
+    "downloadUrl": "",
+    "releaseTag": "247-5v9upz-12.0.5",
+    "fileName": "MyFinance-12.0.5-debug.apk",
     "externalUrl": "",
     "downloadCount": 16
   }
